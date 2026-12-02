@@ -26,6 +26,24 @@
   </div>
 
   <main>
+    <!-- Sample Output Preview -->
+    <section class="tab-panel active" style="display: block; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #2a313c;">
+      <h2>Sample Output Preview</h2>
+      <p class="method-note">
+        Pre-computed segmentation results comparing our classical pipeline (green) against SAM2 (red) for Q1 (RGB — IoU 0.231, Dice 0.376) and Q2 (Thermal — IoU 0.745, Dice 0.854). Use the selector and tabs below to test any sample pair live.
+      </p>
+      <div style="display: grid; gap: 18px; margin-top: 14px;">
+        <figure style="margin: 0;">
+          <img src="{{ url_for('static', filename='sample_q1_rgb.png') }}" alt="Q1 RGB segmentation sample output" style="width: 100%; height: auto; border: 1px solid #30363d; border-radius: 6px;" />
+          <figcaption>Q1 · RGB Human Boundary Segmentation vs. SAM2</figcaption>
+        </figure>
+        <figure style="margin: 0;">
+          <img src="{{ url_for('static', filename='sample_q2_thermal.png') }}" alt="Q2 Thermal segmentation sample output" style="width: 100%; height: auto; border: 1px solid #30363d; border-radius: 6px;" />
+          <figcaption>Q2 · Thermal Human Boundary Segmentation vs. SAM2</figcaption>
+        </figure>
+      </div>
+    </section>
+
     {% if not samples %}
     <div class="method-note">
       No samples found in <code>assets/</code>. Add files named
